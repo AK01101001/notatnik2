@@ -1,0 +1,32 @@
+﻿<Window x:Class="fileEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:fileEditor"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40px"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="40px"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <Button x:Name="import" Click="import_Click" >wczytaj</Button>
+            <Button x:Name="export" Click="export_Click">zapisz</Button>
+        </StackPanel>
+        <TextBox x:Name="text" Grid.Row="1" TextChanged="text_TextChanged"></TextBox>
+        <Border Grid.Row="2" BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Padding="5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label>Znajdź</Label>
+                <TextBox x:Name="changeFrom" Width="50px"></TextBox>
+                <Label>Zamień na</Label>
+                <TextBox x:Name="changeTo" Width="50px"></TextBox>
+                <CheckBox x:Name="caseSens" IsThreeState="False" IsChecked="True">Uwzględnij wielkość liter</CheckBox>
+                <Button x:Name="confirm" Click="confirm_Click">Zamień</Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
